@@ -1,0 +1,32 @@
+services:
+  web:
+    image: php:8.2-apache
+    container_name: asix-web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    networks:
+      - xarxa-botiga
+
+  db:
+    image: mariadb:latest
+    container_name: asix-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: asix
+    networks:
+      - xarxa-botiga
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: asix-pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    networks:
+      - xarxa-botiga
+
+networks:
+  xarxa-botiga:
